@@ -11,6 +11,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [WinFormsDemo](WinFormsDemo) | [5. Button Control](https://www.youtube.com/watch?v=r6cRRNkDbKc) | Buton ekleme, isimlendirme, `Text` ve `Enabled` |
 | [06-CreateEvents](06-CreateEvents) | [6. Create Events](https://www.youtube.com/watch?v=l-WAafU2Q5w) | Butona `Click` event'i bağlama |
 | [07-DeleteEvents](07-DeleteEvents) | [7. Delete Events](https://www.youtube.com/watch?v=1SiYBMOYxbw) | Event silme ve event adını düzeltme |
+| [08-FormLoadEvent](08-FormLoadEvent) | [8. Form Load Event](https://www.youtube.com/watch?v=31ssR8HPdXE) | Form açılırken başlangıç ayarı yapma |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -142,3 +143,31 @@ BtnOpen.Click += btnOpen_Click;
 ```
 
 `MessageBox.Show("Hello");` ekrana küçük bir mesaj penceresi açar.
+
+### 8. Form Load event'i ([video](https://www.youtube.com/watch?v=31ssR8HPdXE))
+
+- `Load`, form açılırken **kendiliğinden** çalışır. Kullanıcının bir şey yapması gerekmez.
+- Kontroller oluşturulduktan sonra, form ekranda görünmeden hemen önce tetiklenir.
+- Form açılışında **bir kez** çalışır.
+- Kullanım yeri: değişkenlere ilk değer vermek, kontrollerin başlangıç durumunu ayarlamak.
+- `Load`, formun varsayılan event'idir. Eklemek için tasarımda formun boş bir yerine çift tıklamak yeterlidir.
+
+Videodaki örnekte butonlar form açılırken kapatılır, Play'e basınca açılır:
+
+```csharp
+private void Form1_Load(object sender, EventArgs e)
+{
+    btnClose.Enabled = false;
+    btnNewRound.Enabled = false;
+    btnPlayAgain.Enabled = false;
+}
+
+private void btnPlay_Click(object sender, EventArgs e)
+{
+    btnClose.Enabled = true;
+    btnNewRound.Enabled = true;
+    btnPlayAgain.Enabled = true;
+}
+```
+
+`Load`'un kendiliğinden çalıştığını görmek için `Form1_Load` içine geçici olarak `MessageBox.Show("Welcome to my application");` yazılabilir. Mesaj, form görünmeden önce çıkar.
