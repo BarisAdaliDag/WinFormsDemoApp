@@ -25,6 +25,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [19-ListBox](19-ListBox) | [19. ListBox Control](https://www.youtube.com/watch?v=xDRn-qwCDpw) | Listeye isim ekleme, seçme, silme, temizleme |
 | [20-ListBoxDataSource](20-ListBoxDataSource) | [20. ListBox with DataSource](https://www.youtube.com/watch?v=7vS4UGcO9OA) | Listeyi bir koleksiyona bağlama |
 | [21-NameListApp](21-NameListApp) | [21. Name List App with ListBox](https://www.youtube.com/watch?v=cuMNG2pIT0Y) | İsim listesi uygulaması, cinsiyete göre filtreleme |
+| [22-ListView](22-ListView) | [22. ListView Control](https://www.youtube.com/watch?v=UmXRcuvDs0Y) | Sütunlu liste, satır ekleme, okuma, silme |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -667,3 +668,44 @@ Ana liste hiç değişmez. Bu yüzden **All** seçilince herkes geri gelir.
 - Bir filtre açıkken yeni isim eklenince liste filtresiz görünür, çünkü `UpdateGUI` her zaman ana listeyi bağlar.
 - İsmin içinde `:` varsa cinsiyet yanlış yerden okunur ve o kişi filtrelerde çıkmaz.
 - CS8600 ve CS8602 uyarıları `SelectedItem` boş olabilir diye çıkar. Açılışta ilk cinsiyet seçildiği için burada zararsızdır.
+
+### 22. ListView kontrolü ([video](https://www.youtube.com/watch?v=UmXRcuvDs0Y))
+
+ListView, ListBox'ın gelişmişidir: veriler **sütunlara** ayrılabilir. Videoda isim ön eki `lv`: `lvStudentInformation`.
+
+| Özellik | Değer | Ne sağlar |
+|---|---|---|
+| `View` | `Details` | Sütunların görünmesi. Bu ayarlanmazsa sütunlar görünmez |
+| `FullRowSelect` | `True` | Tıklayınca tüm satırın seçilmesi |
+| `MultiSelect` | `False` | Aynı anda tek satır seçilmesi |
+
+Sütun eklemek için kontrolün sağ üstündeki küçük oka tıklanıp **Edit Columns** seçilir.
+
+**Satır ekleme:** Bir satır, `ListViewItem` nesnesidir. İlk sütun parantez içinde, diğerleri sırayla `SubItems.Add` ile verilir.
+
+```csharp
+ListViewItem singleRow = new ListViewItem(code);   // 1. sütun
+singleRow.SubItems.Add(name);                      // 2. sütun
+singleRow.SubItems.Add(grade);                     // 3. sütun
+
+lvStudentInformation.Items.Add(singleRow);
+```
+
+**Seçili satırı okuma:** `SelectedItems` bir koleksiyondur. Tek seçim olsa bile `[0]` yazmak gerekir.
+
+```csharp
+ListViewItem selectedRow = lvStudentInformation.SelectedItems[0];
+
+string id = selectedRow.Text;                 // 1. sütun
+string name = selectedRow.SubItems[1].Text;   // 2. sütun
+string grade = selectedRow.SubItems[2].Text;  // 3. sütun
+```
+
+Satıra çift tıklayınca (`DoubleClick` eventi) bilgiler MessageBox'ta gösterilir. Silmeden önce `SelectedItems.Count > 0` ile seçim olup olmadığına bakılır.
+
+**Dikkat, programda hata var:** Not seçmeden **Add**'e basınca program hata verir, çünkü `SelectedItem` boştur (`null`) ve `ToString()` çağrılamaz. Videodaki kod da böyledir. CS8602 uyarısı tam olarak bunu söyler, yani bu sefer zararsız değildir. Çözümü, `Form1_Load` içinde ilk notu seçili getirmektir:
+
+```csharp
+comboGrade.Items.AddRange(grades);
+comboGrade.SelectedIndex = 0;
+```
