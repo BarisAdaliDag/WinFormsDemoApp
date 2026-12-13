@@ -17,6 +17,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [11-TextboxControl](11-TextboxControl) | [11. Textbox Control](https://www.youtube.com/watch?v=wCqze14g2ak) | Kullanıcıdan bilgi alma, boş alan kontrolü |
 | [12-SimpleCalculator](12-SimpleCalculator) | [12. Simple Calculator](https://www.youtube.com/watch?v=9qLF_iv780M) | Dört işlem yapan hesap makinesi |
 | [13-RadioButton](13-RadioButton) | [13. Radio Button Control](https://www.youtube.com/watch?v=IricCey_QeU) | Seçeneklerden sadece birini seçtirme |
+| [14-Checkbox](14-Checkbox) | [14. Checkbox Control](https://www.youtube.com/watch?v=XGpk10x0WfE) | Birden fazla seçenek işaretletme, sipariş özeti |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -373,3 +374,48 @@ private void RadioButtonSelection_CheckedChanged(object sender, EventArgs e)
 ```csharp
 radioPayPal.Checked = true;
 ```
+
+### 14. CheckBox kontrolü ([video](https://www.youtube.com/watch?v=XGpk10x0WfE))
+
+Kullanıcının **birden fazla** seçeneği aynı anda işaretleyebildiği kontroldür. İsim ön eki `cb`: `cbCheese`, `cbMushrooms`.
+
+| | RadioButton | CheckBox |
+|---|---|---|
+| Kaç seçenek işaretlenir | Sadece bir | Sıfır, bir veya daha fazla |
+| Kodda kontrol | `if / else if` | Ayrı ayrı `if` |
+| Durum | `Checked` | `Checked` |
+| Varsayılan event | `CheckedChanged` | `CheckedChanged` |
+
+**Neden ayrı `if`?** `else if` zincirinde ilk doğru koşuldan sonrasına bakılmaz. Checkbox'ta birden fazla koşul aynı anda doğru olabildiği için her biri ayrı kontrol edilir:
+
+```csharp
+toppings = "";
+
+if (cbCheese.Checked)
+{
+    toppings += cbCheese.Text + ", ";
+}
+if (cbMushrooms.Checked)
+{
+    toppings += cbMushrooms.Text + ", ";
+}
+```
+
+`+=`, var olan yazının sonuna ekler. En başta `toppings = "";` yazılmazsa eski seçimler de listede kalır.
+
+**Koşul operatörü (`? :`):** `if / else`'in kısa halidir. Koşul doğruysa `?` sonrasındaki, yanlışsa `:` sonrasındaki değer kullanılır:
+
+```csharp
+lblPizzaSelection.Text = toppings != ""
+    ? toppings
+    : "You did not select any topping.";
+```
+
+**Değişkeni sınıf seviyesinde tanımlamak:** Metot içinde tanımlanan değişken sadece o metotta kullanılır. `toppings` hem `PizzaSelection_CheckedChanged` hem `btnOrder_Click` içinde gerektiği için sınıfın içinde, metotların dışında tanımlanır.
+
+**İki event'in görevi:**
+
+- `CheckedChanged`: Seçim değiştikçe label'ı anında günceller.
+- `btnOrder_Click`: Sipariş verilince özeti mesaj kutusunda gösterir.
+
+Listenin sonunda fazladan bir virgül kalır (`Cheese, Mushrooms, `). Temizlemek için `toppings.TrimEnd(',', ' ')` kullanılabilir.

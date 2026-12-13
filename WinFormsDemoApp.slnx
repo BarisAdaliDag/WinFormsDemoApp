@@ -7,5 +7,6 @@
   <Project Path="11-TextboxControl/11-TextboxControl.csproj" />
   <Project Path="12-SimpleCalculator/12-SimpleCalculator.csproj" />
   <Project Path="13-RadioButton/13-RadioButton.csproj" />
+  <Project Path="14-Checkbox/14-Checkbox.csproj" />
   <Project Path="WinFormsDemo/WinFormsDemo.csproj" />
 </Solution>
