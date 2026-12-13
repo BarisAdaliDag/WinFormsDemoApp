@@ -12,6 +12,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [06-CreateEvents](06-CreateEvents) | [6. Create Events](https://www.youtube.com/watch?v=l-WAafU2Q5w) | Butona `Click` event'i bağlama |
 | [07-DeleteEvents](07-DeleteEvents) | [7. Delete Events](https://www.youtube.com/watch?v=1SiYBMOYxbw) | Event silme ve event adını düzeltme |
 | [08-FormLoadEvent](08-FormLoadEvent) | [8. Form Load Event](https://www.youtube.com/watch?v=31ssR8HPdXE) | Form açılırken başlangıç ayarı yapma |
+| [09-ToString](09-ToString) | [9. ToString()](https://www.youtube.com/watch?v=bJUcjFtGehk) | Sayıyı yazıya çevirip formda gösterme |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -171,3 +172,30 @@ private void btnPlay_Click(object sender, EventArgs e)
 ```
 
 `Load`'un kendiliğinden çalıştığını görmek için `Form1_Load` içine geçici olarak `MessageBox.Show("Welcome to my application");` yazılabilir. Mesaj, form görünmeden önce çıkar.
+
+### 9. ToString() metodu ([video](https://www.youtube.com/watch?v=bJUcjFtGehk))
+
+Kontrollerin `Text` özelliği `string` tipindedir. Sayı gibi başka tipte bir değer doğrudan atanamaz:
+
+```csharp
+btnPlayAgain.Text = 10;   // Hata
+```
+
+```text
+CS0029: Cannot implicitly convert type 'int' to 'string'
+```
+
+Çözüm, değeri `ToString()` ile yazıya çevirmektir:
+
+```csharp
+private void btnPlay_Click(object sender, EventArgs e)
+{
+    btnPlayAgain.Text = (2 + 2).ToString();   // "4"
+    btnNewRound.Text = (3 + 3).ToString();    // "6"
+    btnClose.Text = (4 + 4).ToString();       // "8"
+}
+```
+
+- `int`, `double`, `bool` gibi tiplerin hepsinde kullanılır.
+- Parantez önemlidir: önce işlem yapılır, sonra **sonuç** yazıya çevrilir. `2 + 2.ToString()` yazılırsa sonuç `"4"` değil `"22"` olur.
+- Değer zaten `string` ise `ToString()` gerekmez.
