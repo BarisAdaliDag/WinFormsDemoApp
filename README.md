@@ -14,6 +14,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [08-FormLoadEvent](08-FormLoadEvent) | [8. Form Load Event](https://www.youtube.com/watch?v=31ssR8HPdXE) | Form açılırken başlangıç ayarı yapma |
 | [09-ToString](09-ToString) | [9. ToString()](https://www.youtube.com/watch?v=bJUcjFtGehk) | Sayıyı yazıya çevirip formda gösterme |
 | [10-LabelControl](10-LabelControl) | [10. Label Control](https://www.youtube.com/watch?v=uwNgG0iWxEs) | Formda bilgi, sonuç ve hata mesajı gösterme |
+| [11-TextboxControl](11-TextboxControl) | [11. Textbox Control](https://www.youtube.com/watch?v=wCqze14g2ak) | Kullanıcıdan bilgi alma, boş alan kontrolü |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -233,3 +234,44 @@ lblError.Visible = true;
 ```
 
 Örnekte gerçek bir hata kontrolü yok. Mesaj, `Visible` özelliğini göstermek için her tıklamada çıkar.
+
+### 11. Textbox kontrolü ([video](https://www.youtube.com/watch?v=wCqze14g2ak))
+
+Textbox, kullanıcıdan bilgi almak için kullanılır. Label sadece gösterir, textbox'a yazı yazılabilir. İsim ön eki `tbx`: `tbxName`, `tbxAge`.
+
+| Özellik | Görevi |
+|---|---|
+| `Text` | Kutunun içindeki yazı. Kullanıcının yazdığı buradan okunur |
+| `PlaceholderText` | Kutu boşken görünen ipucu |
+| `MaxLength` | Yazılabilecek en fazla karakter sayısı |
+| `ReadOnly` | `true` ise içerik değiştirilemez |
+| `Multiline` | `true` ise birden fazla satır yazılabilir |
+| `PasswordChar` | Yazılanların yerine gösterilecek karakter, örneğin `*`. Sadece gizler, şifrelemez |
+| `TextAlign` | Yazının hizası (sol, orta, sağ) |
+
+Örnek uygulama üç adımdan oluşur:
+
+**1. Oku:** Yazılanlar `Text` ile alınır ve her zaman `string` gelir.
+
+```csharp
+string name = tbxName.Text;
+```
+
+**2. Kontrol et:** `string.IsNullOrEmpty(name)` kutu boşsa `true` döner. Başındaki `!` sonucu tersine çevirir, `&&` ise bütün koşulların sağlanmasını ister. Yani `if` bloğu sadece bütün kutular doluysa çalışır.
+
+```csharp
+if (!string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(age))
+```
+
+**3. Göster:** Bilgiler label'a yazılır ve label görünür yapılır. Boş alan varsa mesaj kutusu çıkar.
+
+```csharp
+lblSubmittedInformation.Text = $"{name}\n{age}";
+lblSubmittedInformation.Visible = true;
+```
+
+- `$"..."` yazının içine `{değişken}` koymayı sağlar.
+- `\n` alt satıra geçer.
+- Şifre ekrana açık yazılmaz, yerine sabit `******` konur.
+
+**Örneğin eksikleri:** `IsNullOrEmpty` sadece boşluk karakteri yazılmasını yakalamaz, onun için `string.IsNullOrWhiteSpace` kullanılır. Yaşın sayı olup olmadığı da kontrol edilmiyor. Şifre kutusunda `PasswordChar` denenip kaldırıldığı için şifre yazılırken görünür.
