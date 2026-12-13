@@ -708,12 +708,14 @@ string grade = selectedRow.SubItems[2].Text;  // 3. sütun
 
 Satıra çift tıklayınca (`DoubleClick` eventi) bilgiler MessageBox'ta gösterilir. Silmeden önce `SelectedItems.Count > 0` ile seçim olup olmadığına bakılır.
 
-**Dikkat, programda hata var:** Not seçmeden **Add**'e basınca program hata verir, çünkü `SelectedItem` boştur (`null`) ve `ToString()` çağrılamaz. Videodaki kod da böyledir. CS8602 uyarısı tam olarak bunu söyler, yani bu sefer zararsız değildir. Çözümü, `Form1_Load` içinde ilk notu seçili getirmektir:
+**Videodaki hata ve çözümü:** Videodaki programda not seçmeden **Add**'e basınca hata çıkar, çünkü `SelectedItem` boştur (`null`) ve `ToString()` çağrılamaz. CS8602 uyarısı tam olarak bunu söyler. Burada iki ayarla düzeltildi:
 
 ```csharp
 comboGrade.Items.AddRange(grades);
-comboGrade.SelectedIndex = 0;
+comboGrade.SelectedIndex = 0;        // açılışta ilk not seçili gelir
 ```
+
+İkincisi, `comboGrade` kutusunun `DropDownStyle` özelliği `DropDownList` yapıldı. Böylece kutuya listede olmayan bir not yazılamaz. Uyarı derlemede hâlâ görünür ama artık zararsızdır.
 
 ### 23. MenuStrip ([video](https://www.youtube.com/watch?v=c0AKsOGC3Z8))
 

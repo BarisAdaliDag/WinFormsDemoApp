@@ -85,6 +85,7 @@ namespace WinFormsDemo
             // 
             // comboGrade
             // 
+            comboGrade.DropDownStyle = ComboBoxStyle.DropDownList;
             comboGrade.Font = new Font("Segoe UI", 12F);
             comboGrade.FormattingEnabled = true;
             comboGrade.Location = new Point(438, 330);

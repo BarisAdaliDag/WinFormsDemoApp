@@ -12,6 +12,7 @@ namespace WinFormsDemo
         private void Form1_Load(object sender, EventArgs e)
         {
             comboGrade.Items.AddRange(grades);
+            comboGrade.SelectedIndex = 0;
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
