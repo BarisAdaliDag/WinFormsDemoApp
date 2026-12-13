@@ -13,6 +13,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [07-DeleteEvents](07-DeleteEvents) | [7. Delete Events](https://www.youtube.com/watch?v=1SiYBMOYxbw) | Event silme ve event adını düzeltme |
 | [08-FormLoadEvent](08-FormLoadEvent) | [8. Form Load Event](https://www.youtube.com/watch?v=31ssR8HPdXE) | Form açılırken başlangıç ayarı yapma |
 | [09-ToString](09-ToString) | [9. ToString()](https://www.youtube.com/watch?v=bJUcjFtGehk) | Sayıyı yazıya çevirip formda gösterme |
+| [10-LabelControl](10-LabelControl) | [10. Label Control](https://www.youtube.com/watch?v=uwNgG0iWxEs) | Formda bilgi, sonuç ve hata mesajı gösterme |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -199,3 +200,36 @@ private void btnPlay_Click(object sender, EventArgs e)
 - `int`, `double`, `bool` gibi tiplerin hepsinde kullanılır.
 - Parantez önemlidir: önce işlem yapılır, sonra **sonuç** yazıya çevrilir. `2 + 2.ToString()` yazılırsa sonuç `"4"` değil `"22"` olur.
 - Değer zaten `string` ise `ToString()` gerekmez.
+
+### 10. Label kontrolü ([video](https://www.youtube.com/watch?v=uwNgG0iWxEs))
+
+Label, formda yazı göstermek için kullanılır: kullanıcıya açıklama yapmak, sonuç veya hata göstermek gibi. İsim ön eki `lbl`: `lblName`, `lblAge`.
+
+| Özellik | Görevi |
+|---|---|
+| `Text` | Görünen yazı |
+| `AutoSize` | `true` ise boyut yazıya göre ayarlanır. Elle boyutlandırmak için `false` yapılır |
+| `BorderStyle` | Kenarlık. `FixedSingle` ince çizgi ekler |
+| `TextAlign` | Yazının label içindeki yeri (`MiddleCenter` = tam orta) |
+| `BackColor` | Arka plan rengi |
+| `Visible` | `false` ise kontrol görünmez |
+
+Başlangıç yazıları `Form1_Load` içinde verilir, butona basınca değişkenlerdeki bilgiler eklenir:
+
+```csharp
+string name = "Salar";
+int age = 40;
+
+lblName.Text = "Name: " + name;
+lblAge.Text = "Age: " + age;
+```
+
+`age` bir `int` olduğu halde burada `ToString()` gerekmez. `"yazı" + sayı` işleminde C# sayıyı kendisi yazıya çevirir. Ama `lblAge.Text = age;` hata verir (bkz. 9. ders).
+
+**Gizli hata mesajı:** `lblError` tasarımda `Visible = false` yapılır, gerektiğinde koddan gösterilir:
+
+```csharp
+lblError.Visible = true;
+```
+
+Örnekte gerçek bir hata kontrolü yok. Mesaj, `Visible` özelliğini göstermek için her tıklamada çıkar.

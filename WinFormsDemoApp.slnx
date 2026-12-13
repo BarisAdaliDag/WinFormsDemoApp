@@ -3,5 +3,6 @@
   <Project Path="07-DeleteEvents/07-DeleteEvents.csproj" />
   <Project Path="08-FormLoadEvent/08-FormLoadEvent.csproj" />
   <Project Path="09-ToString/09-ToString.csproj" />
+  <Project Path="10-LabelControl/10-LabelControl.csproj" />
   <Project Path="WinFormsDemo/WinFormsDemo.csproj" />
 </Solution>
