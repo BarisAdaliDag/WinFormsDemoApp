@@ -18,5 +18,6 @@
   <Project Path="22-ListView/22-ListView.csproj" />
   <Project Path="23-MenuStrip/23-MenuStrip.csproj" />
   <Project Path="24-MessageBox/24-MessageBox.csproj" />
+  <Project Path="25-MessageBoxResponse/25-MessageBoxResponse.csproj" />
   <Project Path="WinFormsDemo/WinFormsDemo.csproj" />
 </Solution>

@@ -28,6 +28,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [22-ListView](22-ListView) | [22. ListView Control](https://www.youtube.com/watch?v=UmXRcuvDs0Y) | Sütunlu liste, satır ekleme, okuma, silme |
 | [23-MenuStrip](23-MenuStrip) | [23. MenuStrip](https://www.youtube.com/watch?v=c0AKsOGC3Z8) | Menü ve alt menü oluşturma |
 | [24-MessageBox](24-MessageBox) | [24. MessageBox.Show()](https://www.youtube.com/watch?v=IBr2g_YxRm4) | Mesaj penceresi: başlık, buton ve ikon seçme |
+| [25-MessageBoxResponse](25-MessageBoxResponse) | [25. MessageBox with User Response](https://www.youtube.com/watch?v=vmSxnYrUNL8) | Kullanıcının hangi butona bastığını okuma |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -767,3 +768,22 @@ MessageBox.Show("You have error in your code!", "Error Message",
 - Buton yazıları Windows'un dilinde görünür. Videoda İsveççe olmasının nedeni budur.
 
 Kullanıcının hangi butona bastığını okumak 25. dersin konusudur.
+
+### 25. MessageBox'tan cevap okuma ([video](https://www.youtube.com/watch?v=vmSxnYrUNL8))
+
+`MessageBox.Show`, kullanıcının bastığı butonu `DialogResult` türünde geri verir. Cevabı kullanmak için bir değişkene atmak yeterlidir:
+
+```csharp
+DialogResult userSelection = MessageBox.Show("You have error in your code!", "Error Message",
+    MessageBoxButtons.YesNoCancel, MessageBoxIcon.Error,
+    MessageBoxDefaultButton.Button3);
+
+if (DialogResult.Yes == userSelection)
+{
+    lblUserSelection.Text = "You selected Yes";
+}
+```
+
+- `DialogResult` bir **enum**'dur, yani önceden belirlenmiş seçenekler listesi: `Yes`, `No`, `Cancel`, `OK` gibi.
+- Pencere kapanana kadar program o satırda bekler. Sonraki satırlar cevap geldikten sonra çalışır.
+- Pencere sağ üstteki X ile kapatılırsa cevap `Cancel` olur.
