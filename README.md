@@ -15,6 +15,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [09-ToString](09-ToString) | [9. ToString()](https://www.youtube.com/watch?v=bJUcjFtGehk) | Sayıyı yazıya çevirip formda gösterme |
 | [10-LabelControl](10-LabelControl) | [10. Label Control](https://www.youtube.com/watch?v=uwNgG0iWxEs) | Formda bilgi, sonuç ve hata mesajı gösterme |
 | [11-TextboxControl](11-TextboxControl) | [11. Textbox Control](https://www.youtube.com/watch?v=wCqze14g2ak) | Kullanıcıdan bilgi alma, boş alan kontrolü |
+| [12-SimpleCalculator](12-SimpleCalculator) | [12. Simple Calculator](https://www.youtube.com/watch?v=9qLF_iv780M) | Dört işlem yapan hesap makinesi |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -275,3 +276,54 @@ lblSubmittedInformation.Visible = true;
 - Şifre ekrana açık yazılmaz, yerine sabit `******` konur.
 
 **Örneğin eksikleri:** `IsNullOrEmpty` sadece boşluk karakteri yazılmasını yakalamaz, onun için `string.IsNullOrWhiteSpace` kullanılır. Yaşın sayı olup olmadığı da kontrol edilmiyor. Şifre kutusunda `PasswordChar` denenip kaldırıldığı için şifre yazılırken görünür.
+
+### 12. Basit hesap makinesi ([video](https://www.youtube.com/watch?v=9qLF_iv780M))
+
+Önceki konuları birleştiren küçük bir proje. Kullanıcı iki sayı ve bir işlem işareti yazar, sonuç label'da çıkar.
+
+**Formda yeni olan:** Başlık label'ında `Dock = Top` kullanılır. Label formun üst kenarına yapışır ve form genişleyince o da genişler.
+
+**1. Yazıyı sayıya çevir:** Textbox'tan gelen değer `string` olduğu için hesap yapmadan önce çevrilir.
+
+```csharp
+double number1 = 0;
+bool ok1 = double.TryParse(tbxNumber1.Text, out number1);
+```
+
+| Metot | Yazı sayı değilse |
+|---|---|
+| `double.Parse` | Exception fırlatır, program durabilir |
+| `double.TryParse` | `false` döner, program çalışmaya devam eder |
+
+`out number1`, çevrilen sayının `number1` değişkenine yazılacağını belirtir.
+
+**2. Hatalıysa dur:** `!ok1 || !ok2`, "biri bile çevrilemediyse" demektir. `return` metodu orada bitirir.
+
+```csharp
+if (!ok1 || !ok2)
+{
+    MessageBox.Show("Incorrect number provided");
+    return;
+}
+```
+
+**3. İşlemi seç:** `switch`, yazılan işarete göre ilgili `case` bloğunu çalıştırır. Hiçbiri uymazsa `default` çalışır.
+
+```csharp
+switch (ope)
+{
+    case "+":
+        lblResult.Text = (number1 + number2).ToString();
+        break;
+    default:
+        lblResult.Text = "Unknown operator!";
+        break;
+}
+```
+
+**4. Sıfıra bölmeyi engelle:** Bölmeden önce `number2 != 0` kontrol edilir. `double` ile sıfıra bölmek program hatası vermez, sonuç sonsuz (∞) veya `NaN` olur. Kontrol, kullanıcıya anlamlı bir mesaj göstermek içindir.
+
+**Dikkat edilecekler:**
+
+- Ondalık ayırıcı Windows bölge ayarına bağlıdır. İngilizce (ABD) ayarında `2.5` yazılmalıdır; `2,5` yazılırsa virgül yok sayılır ve değer `25` olur. Türkçe ayarda ise ondalık için virgül kullanılır.
+- İşlem kutusu boş bırakılırsa uyarı çıkmaz, sonuç değişmeden kalır.

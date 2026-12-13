@@ -5,5 +5,6 @@
   <Project Path="09-ToString/09-ToString.csproj" />
   <Project Path="10-LabelControl/10-LabelControl.csproj" />
   <Project Path="11-TextboxControl/11-TextboxControl.csproj" />
+  <Project Path="12-SimpleCalculator/12-SimpleCalculator.csproj" />
   <Project Path="WinFormsDemo/WinFormsDemo.csproj" />
 </Solution>
