@@ -27,6 +27,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [21-NameListApp](21-NameListApp) | [21. Name List App with ListBox](https://www.youtube.com/watch?v=cuMNG2pIT0Y) | İsim listesi uygulaması, cinsiyete göre filtreleme |
 | [22-ListView](22-ListView) | [22. ListView Control](https://www.youtube.com/watch?v=UmXRcuvDs0Y) | Sütunlu liste, satır ekleme, okuma, silme |
 | [23-MenuStrip](23-MenuStrip) | [23. MenuStrip](https://www.youtube.com/watch?v=c0AKsOGC3Z8) | Menü ve alt menü oluşturma |
+| [24-MessageBox](24-MessageBox) | [24. MessageBox.Show()](https://www.youtube.com/watch?v=IBr2g_YxRm4) | Mesaj penceresi: başlık, buton ve ikon seçme |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -739,3 +740,30 @@ private void exitToolStripMenuItem_Click(object sender, EventArgs e)
 ```
 
 Videoda yalnızca **Exit** seçeneğine kod yazılır. Diğer seçenekler ve Exit'in iki alt menüsü tıklanınca henüz bir şey yapmaz. Alt menüler gerçekten kullanılacaksa kod Exit'ten alınıp onlara yazılmalıdır: sadece formu kapatmak için `Close()`, tüm programı kapatmak için `Application.Exit()`.
+
+### 24. MessageBox.Show() ([video](https://www.youtube.com/watch?v=IBr2g_YxRm4))
+
+MessageBox, kullanıcıya küçük bir mesaj penceresi gösterir. Tasarım ekranından eklenmez, doğrudan koddan çağrılır: `MessageBox.Show(...)`.
+
+Parantez içine en fazla beş ana bilgi verilir. Sadece ilki zorunludur, sıraları değişmez:
+
+| Sıra | Ne | Örnek |
+|---|---|---|
+| 1 | Mesaj metni | `"You have error in your code!"` |
+| 2 | Pencere başlığı | `"Error Message"` |
+| 3 | Butonlar | `MessageBoxButtons.YesNoCancel` |
+| 4 | İkon | `MessageBoxIcon.Error` |
+| 5 | Varsayılan buton | `MessageBoxDefaultButton.Button3` |
+
+```csharp
+MessageBox.Show("You have error in your code!", "Error Message",
+    MessageBoxButtons.YesNoCancel, MessageBoxIcon.Error,
+    MessageBoxDefaultButton.Button3);
+```
+
+- **Varsayılan buton**, pencere açılınca seçili gelen butondur. Enter'a basınca o çalışır. `Button3` üçüncü butondur, yani burada Cancel.
+- Sık kullanılan diğer butonlar: `OK`, `OKCancel`, `YesNo`, `RetryCancel`.
+- Sık kullanılan diğer ikonlar: `Warning`, `Information`, `Question`.
+- Buton yazıları Windows'un dilinde görünür. Videoda İsveççe olmasının nedeni budur.
+
+Kullanıcının hangi butona bastığını okumak 25. dersin konusudur.

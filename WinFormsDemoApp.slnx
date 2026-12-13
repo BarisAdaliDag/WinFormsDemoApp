@@ -17,5 +17,6 @@
   <Project Path="21-NameListApp/21-NameListApp.csproj" />
   <Project Path="22-ListView/22-ListView.csproj" />
   <Project Path="23-MenuStrip/23-MenuStrip.csproj" />
+  <Project Path="24-MessageBox/24-MessageBox.csproj" />
   <Project Path="WinFormsDemo/WinFormsDemo.csproj" />
 </Solution>
