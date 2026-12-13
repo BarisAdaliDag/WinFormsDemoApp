@@ -13,5 +13,6 @@
   <Project Path="17-Panel/17-Panel.csproj" />
   <Project Path="18-TabControl/18-TabControl.csproj" />
   <Project Path="19-ListBox/19-ListBox.csproj" />
+  <Project Path="20-ListBoxDataSource/20-ListBoxDataSource.csproj" />
   <Project Path="WinFormsDemo/WinFormsDemo.csproj" />
 </Solution>

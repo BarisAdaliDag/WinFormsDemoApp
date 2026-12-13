@@ -23,6 +23,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [17-Panel](17-Panel) | [17. Panel Control](https://www.youtube.com/watch?v=rViMTC_vbnU) | Kontrolleri başlıksız bir alanda gruplama |
 | [18-TabControl](18-TabControl) | [18. TabControl](https://www.youtube.com/watch?v=9VJVWQr_Zp0) | Tek formda sekmeler, koddan sekme değiştirme |
 | [19-ListBox](19-ListBox) | [19. ListBox Control](https://www.youtube.com/watch?v=xDRn-qwCDpw) | Listeye isim ekleme, seçme, silme, temizleme |
+| [20-ListBoxDataSource](20-ListBoxDataSource) | [20. ListBox with DataSource](https://www.youtube.com/watch?v=7vS4UGcO9OA) | Listeyi bir koleksiyona bağlama |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -594,3 +595,38 @@ Bu kontrol olmazsa, seçim yapmadan Delete'e basınca program hata verir.
 **CS8602 uyarısı:** `SelectedItem` boş (`null`) olabilir diye çıkar. `index != -1` kontrolü bunu zaten engellediği için zararsızdır.
 
 Bu derste isimler yalnızca ekrandaki listede durur. Sonraki derste veriler ayrı bir koleksiyonda tutulup `DataSource` ile listeye bağlanır.
+
+### 20. ListBox ve DataSource ([video](https://www.youtube.com/watch?v=7vS4UGcO9OA))
+
+19\. derste isimler doğrudan ListBox'a yazılıyordu. Gerçek uygulamalarda veri ayrı bir yerde tutulur, ListBox sadece onu **gösterir**. Form aynı, değişen yalnızca kod.
+
+```csharp
+List<string> nameList = new List<string>();   // verinin durduğu yer
+
+lbxName.DataSource = nameList;                // ListBox bu listeyi gösterir
+```
+
+Artık ekleme, silme ve temizleme ListBox'ta değil `nameList` üzerinde yapılır:
+
+| 19. ders | 20. ders |
+|---|---|
+| `lbxName.Items.Add(name)` | `nameList.Add(name)` |
+| `lbxName.Items.RemoveAt(index)` | `nameList.RemoveAt(index)` |
+| `lbxName.Items.Clear()` | `nameList.Clear()` |
+| `lbxName.SelectedItem.ToString()` | `nameList[index]` |
+
+Satır numarası ikisinde de aynıdır: ListBox'taki 0. satır, listenin 0. elemanıdır.
+
+**Ekranı yenileme:** `List` değişince ListBox bunu kendisi fark etmez. Bağlantı koparılıp yeniden kurulur. Bu iki satır üç yerde tekrarlandığı için metoda alındı:
+
+```csharp
+void RefreshGUI()
+{
+    lbxName.DataSource = null;
+    lbxName.DataSource = nameList;
+}
+```
+
+**Dikkat:** `DataSource` bağlıyken `lbxName.Items.Add(...)` kullanılamaz, program hata verir. Veri hep listeye eklenmelidir.
+
+Show Selection butonu sonucu bu kez `MessageBox.Show(...)` ile küçük bir pencerede gösterir. Videodaki "You selecte" ve `RefereshGUI` yazım hataları burada düzeltildi.
