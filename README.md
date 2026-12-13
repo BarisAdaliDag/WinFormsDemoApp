@@ -20,6 +20,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [14-Checkbox](14-Checkbox) | [14. Checkbox Control](https://www.youtube.com/watch?v=XGpk10x0WfE) | Birden fazla seçenek işaretletme, sipariş özeti |
 | [15-ComboBox](15-ComboBox) | [15. ComboBox Control](https://www.youtube.com/watch?v=Usuw1xrZ2jw) | Açılır listeden seçim yaptırma |
 | [16-GroupBox](16-GroupBox) | [16. GroupBox Control](https://www.youtube.com/watch?v=GYsKI2in9dI) | Kontrolleri gruplama, grubu topluca açıp kapatma |
+| [17-Panel](17-Panel) | [17. Panel Control](https://www.youtube.com/watch?v=rViMTC_vbnU) | Kontrolleri başlıksız bir alanda gruplama |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -500,3 +501,25 @@ private void btnPay_Click(object sender, EventArgs e)
 Grubu kapatmak, içindeki her kontrolü tek tek kapatmaktan daha kısadır. `btnPay` grubun dışında durur, içinde olsaydı o da pasif olurdu.
 
 Her GroupBox ayrı bir kapsayıcı olduğu için radio button'lar kendi grubunda ayrı çalışır. Yani iki GroupBox varsa her birinden birer seçim yapılabilir (bkz. 13. ders).
+
+### 17. Panel kontrolü ([video](https://www.youtube.com/watch?v=rViMTC_vbnU))
+
+Panel de GroupBox gibi bir kapsayıcıdır ve aynı şekilde kullanılır. Videoda isim ön eki `panel`: `panelPark`.
+
+| | GroupBox | Panel |
+|---|---|---|
+| Başlık (`Text`) | Var | Yok |
+| Çerçeve | Her zaman görünür | Varsayılan olarak görünmez, `BorderStyle` ile eklenir |
+| `Enabled` ile topluca açıp kapatma | Var | Var |
+| Kaydırma çubuğu (`AutoScroll`) | Yok | Var |
+
+Tasarım ekranında panelin etrafında görünen kesik çizgi sadece yerini gösterir, program çalışırken görünmez. Paneli belirginleştirmek için `BackColor` veya `BorderStyle` kullanılabilir.
+
+Kod 16. dersle aynıdır, sadece kapsayıcının adı değişir:
+
+```csharp
+panelPark.Enabled = false;   // başta kapalı
+panelPark.Enabled = true;    // ödeme yapılınca açılır
+```
+
+**Hangisi ne zaman?** Gruba başlık gerekiyorsa GroupBox, sadece kontrolleri bir arada tutmak gerekiyorsa Panel.

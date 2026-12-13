@@ -10,5 +10,6 @@
   <Project Path="14-Checkbox/14-Checkbox.csproj" />
   <Project Path="15-ComboBox/15-ComboBox.csproj" />
   <Project Path="16-GroupBox/16-GroupBox.csproj" />
+  <Project Path="17-Panel/17-Panel.csproj" />
   <Project Path="WinFormsDemo/WinFormsDemo.csproj" />
 </Solution>
