@@ -19,6 +19,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [13-RadioButton](13-RadioButton) | [13. Radio Button Control](https://www.youtube.com/watch?v=IricCey_QeU) | Seçeneklerden sadece birini seçtirme |
 | [14-Checkbox](14-Checkbox) | [14. Checkbox Control](https://www.youtube.com/watch?v=XGpk10x0WfE) | Birden fazla seçenek işaretletme, sipariş özeti |
 | [15-ComboBox](15-ComboBox) | [15. ComboBox Control](https://www.youtube.com/watch?v=Usuw1xrZ2jw) | Açılır listeden seçim yaptırma |
+| [16-GroupBox](16-GroupBox) | [16. GroupBox Control](https://www.youtube.com/watch?v=GYsKI2in9dI) | Kontrolleri gruplama, grubu topluca açıp kapatma |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -466,3 +467,36 @@ if (comboVehicle.SelectedItem != null && regNumberOk)
 **CS8600 uyarısı:** Derleyici bu satırda `ToString()` sonucunun `null` olabileceğini hatırlatır. Videoda da vardır ve program çalışır. Gidermek için `string? type` yazılabilir.
 
 Plaka boş bırakılırsa uyarı çıkmaz, label değişmeden kalır.
+
+### 16. GroupBox kontrolü ([video](https://www.youtube.com/watch?v=GYsKI2in9dI))
+
+GroupBox bir **kapsayıcıdır (container)**: başka kontrolleri içine alır, etrafına çerçeve ve başlık ekler. İsim ön eki `gb`: `gbPark`. Toolbox'ta **Containers** bölümündedir. Panel ve TabControl de kapsayıcıdır.
+
+- Kontroller GroupBox'ın içine sürüklenerek eklenir.
+- GroupBox taşınınca içindekiler de onunla birlikte taşınır.
+- İçindeki kontrollerin `Location` değeri forma göre değil, GroupBox'ın sol üst köşesine göredir.
+
+| Özellik | Görevi |
+|---|---|
+| `Text` | Çerçevenin başlığı |
+| `Enabled` | `false` ise içindeki **bütün** kontroller pasif olur |
+
+**`Enabled` ile akışı yönetmek:** Örnekte kullanıcı önce ödeme yapmalı, sonra park edebilmelidir. Grup başta kapatılır, ödeme butonuna basılınca açılır:
+
+```csharp
+public Form1()
+{
+    InitializeComponent();
+    // ...
+    gbPark.Enabled = false;
+}
+
+private void btnPay_Click(object sender, EventArgs e)
+{
+    gbPark.Enabled = true;
+}
+```
+
+Grubu kapatmak, içindeki her kontrolü tek tek kapatmaktan daha kısadır. `btnPay` grubun dışında durur, içinde olsaydı o da pasif olurdu.
+
+Her GroupBox ayrı bir kapsayıcı olduğu için radio button'lar kendi grubunda ayrı çalışır. Yani iki GroupBox varsa her birinden birer seçim yapılabilir (bkz. 13. ders).
