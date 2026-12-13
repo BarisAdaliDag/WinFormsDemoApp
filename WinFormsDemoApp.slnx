@@ -16,5 +16,6 @@
   <Project Path="20-ListBoxDataSource/20-ListBoxDataSource.csproj" />
   <Project Path="21-NameListApp/21-NameListApp.csproj" />
   <Project Path="22-ListView/22-ListView.csproj" />
+  <Project Path="23-MenuStrip/23-MenuStrip.csproj" />
   <Project Path="WinFormsDemo/WinFormsDemo.csproj" />
 </Solution>

@@ -26,6 +26,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [20-ListBoxDataSource](20-ListBoxDataSource) | [20. ListBox with DataSource](https://www.youtube.com/watch?v=7vS4UGcO9OA) | Listeyi bir koleksiyona bağlama |
 | [21-NameListApp](21-NameListApp) | [21. Name List App with ListBox](https://www.youtube.com/watch?v=cuMNG2pIT0Y) | İsim listesi uygulaması, cinsiyete göre filtreleme |
 | [22-ListView](22-ListView) | [22. ListView Control](https://www.youtube.com/watch?v=UmXRcuvDs0Y) | Sütunlu liste, satır ekleme, okuma, silme |
+| [23-MenuStrip](23-MenuStrip) | [23. MenuStrip](https://www.youtube.com/watch?v=c0AKsOGC3Z8) | Menü ve alt menü oluşturma |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -709,3 +710,32 @@ Satıra çift tıklayınca (`DoubleClick` eventi) bilgiler MessageBox'ta göster
 comboGrade.Items.AddRange(grades);
 comboGrade.SelectedIndex = 0;
 ```
+
+### 23. MenuStrip ([video](https://www.youtube.com/watch?v=c0AKsOGC3Z8))
+
+MenuStrip, formun üstüne menü ekler (Visual Studio'daki File, Edit gibi). Forma sürüklenince en üste yerleşir, adı da tasarım ekranının altındaki alanda görünür.
+
+Menüler **Type Here** yazan kutulara yazılarak oluşturulur:
+
+```
+File
+├── Open
+├── Close
+├── Save
+└── Exit
+    ├── Exit only form
+    └── Exit application
+```
+
+- Aşağıya yazılan, aynı menünün yeni seçeneği olur.
+- Sağa yazılan, o seçeneğin alt menüsü olur.
+- Her seçenek aslında bir `ToolStripMenuItem` nesnesidir ve kendi `Click` eventi vardır. Seçeneğe çift tıklayınca event oluşur.
+
+```csharp
+private void exitToolStripMenuItem_Click(object sender, EventArgs e)
+{
+    Application.Exit();   // tüm programı kapatır
+}
+```
+
+Videoda yalnızca **Exit** seçeneğine kod yazılır. Diğer seçenekler ve Exit'in iki alt menüsü tıklanınca henüz bir şey yapmaz. Alt menüler gerçekten kullanılacaksa kod Exit'ten alınıp onlara yazılmalıdır: sadece formu kapatmak için `Close()`, tüm programı kapatmak için `Application.Exit()`.
