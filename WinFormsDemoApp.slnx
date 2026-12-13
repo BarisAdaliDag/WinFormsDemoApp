@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="06-CreateEvents/06-CreateEvents.csproj" />
+  <Project Path="WinFormsDemo/WinFormsDemo.csproj" />
+</Solution>

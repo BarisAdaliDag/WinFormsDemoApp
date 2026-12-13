@@ -1,0 +1,113 @@
+# C# Windows Forms Dersleri
+
+C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notları.
+
+**Takip ettiğim seri:** [C# Windows Forms Tutorial for Beginners – CodeWithSalar (YouTube playlist)](https://www.youtube.com/playlist?list=PLbDsRCGLbN1_-ZWS6G5ionKox0Ahrdv_H)
+
+## Projeler
+
+| Proje | Video | Konu |
+|---|---|---|
+| [WinFormsDemo](WinFormsDemo) | [5. Button Control](https://www.youtube.com/watch?v=r6cRRNkDbKc) | Buton ekleme, isimlendirme, `Text` ve `Enabled` |
+| [06-CreateEvents](06-CreateEvents) | [6. Create Events](https://www.youtube.com/watch?v=l-WAafU2Q5w) | Butona `Click` event'i bağlama |
+
+İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
+
+## Çalıştırma
+
+Gerekenler: Windows ve .NET 10 SDK.
+
+Visual Studio'da `WinFormsDemoApp.slnx` dosyasını aç, istediğin projeye sağ tıkla, **Set as Startup Project** seç ve **F5**'e bas.
+
+Komut satırından:
+
+```powershell
+dotnet run --project 06-CreateEvents
+```
+
+## Ders notları
+
+### 1. WinForms nedir? ([video](https://www.youtube.com/watch?v=03YGv7Myb3o))
+
+- Windows için masaüstü uygulaması yapmaya yarayan, Microsoft'un .NET arayüz kütüphanesidir.
+- **Olay güdümlüdür (event-driven):** Kullanıcı bir şey yapar, event tetiklenir, ona bağlı kod çalışır.
+- Yapısı: **form** (pencere) → **kontroller** (buton, label, textbox...) → **event'ler** → **C# kodu**.
+
+### 2. Proje oluşturma ([video](https://www.youtube.com/watch?v=T6nzJwoouQE))
+
+- Visual Studio'da **Create a new project → Windows Forms App** seçilir.
+- Adında **(.NET Framework)** yazan şablon eski sürüm içindir, o seçilmez.
+- **Solution**, projeleri bir arada tutan kaptır. Bir solution içinde birden fazla proje olabilir.
+
+### 3. Visual Studio pencereleri ([video](https://www.youtube.com/watch?v=E2zLwFN4_f0))
+
+| Pencere | Ne işe yarar |
+|---|---|
+| Solution Explorer | Proje dosyalarını gösterir |
+| Toolbox | Forma eklenecek kontrolleri içerir |
+| Properties | Seçili kontrolün özelliklerini değiştirir |
+| Error List | Hataları listeler |
+
+Kapanan pencere **View** menüsünden geri açılır. Raptiye simgesi pencereyi sabitler veya gizler.
+
+### 4. Form kontrolü ([video](https://www.youtube.com/watch?v=SlhgXX4m0JI))
+
+- `Form1.cs`: Kendi kodumuzu yazdığımız dosya.
+- `Form1.Designer.cs`: Visual Studio'nun ürettiği kod. Genelde elle değiştirilmez.
+- `InitializeComponent()`: Tasarımda eklenen kontrolleri oluşturan metot. Constructor içinde çağrılır, tanımı Designer dosyasındadır.
+
+| Özellik | Görevi |
+|---|---|
+| `Text` | Pencere başlığı |
+| `StartPosition` | Pencerenin açılacağı yer (`CenterScreen` = ekranın ortası) |
+| `Name` | Formun koddaki adı |
+
+### 5. Button kontrolü ([video](https://www.youtube.com/watch?v=r6cRRNkDbKc))
+
+- Buton, Toolbox'tan sürükleyerek veya çift tıklayarak eklenir.
+- **İsimlendirme:** ön ek + görev. Örnek: `btnSave`, `btnCancel`.
+
+| Özellik | Görevi |
+|---|---|
+| `Name` | Butonun koddaki adı |
+| `Text` | Butonun üstünde görünen yazı |
+| `Enabled` | `false` ise buton tıklanamaz |
+
+Özellikler Properties penceresinden veya koddan ayarlanabilir. Başlangıç ayarları için uygun yer constructor'dır, `InitializeComponent()` satırından sonra yazılır:
+
+```csharp
+public Form1()
+{
+    InitializeComponent();
+    btnShowHelp.Text = "Show Help";
+    btnShowHelp.Enabled = false;
+}
+```
+
+### 6. Event oluşturma ([video](https://www.youtube.com/watch?v=l-WAafU2Q5w))
+
+Event, bir şeyin olduğunu bildiren sinyaldir (tıklama, tuşa basma, formun yüklenmesi gibi).
+
+**Event bağlamanın yolları:**
+
+1. **Properties penceresi (önerilen):** Butonu seç, şimşek simgesine geç, `Click` yanına çift tıkla.
+2. **Kendi adını vermek:** Aynı yere metot adını yazıp Enter'a bas.
+3. **Hızlı yol:** Tasarımda kontrole çift tıkla. Sadece varsayılan event'i bağlar.
+
+| Kontrol | Varsayılan event |
+|---|---|
+| Button | `Click` |
+| TextBox | `TextChanged` |
+| Form | `Load` |
+
+```csharp
+private void btnPlay_Click(object sender, EventArgs e)
+{
+    button1.Enabled = true;
+}
+```
+
+- `sender`: Event'i tetikleyen kontrol.
+- `e`: Event hakkında ek bilgi.
+- Önce butonun adını değiştir, sonra event ekle. Metot adı butonun adından üretilir.
+- Event metodunu sadece `Form1.cs` içinden silmek hata verir, çünkü Designer dosyası hâlâ o metoda bağlıdır.
