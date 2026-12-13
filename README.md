@@ -16,6 +16,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [10-LabelControl](10-LabelControl) | [10. Label Control](https://www.youtube.com/watch?v=uwNgG0iWxEs) | Formda bilgi, sonuç ve hata mesajı gösterme |
 | [11-TextboxControl](11-TextboxControl) | [11. Textbox Control](https://www.youtube.com/watch?v=wCqze14g2ak) | Kullanıcıdan bilgi alma, boş alan kontrolü |
 | [12-SimpleCalculator](12-SimpleCalculator) | [12. Simple Calculator](https://www.youtube.com/watch?v=9qLF_iv780M) | Dört işlem yapan hesap makinesi |
+| [13-RadioButton](13-RadioButton) | [13. Radio Button Control](https://www.youtube.com/watch?v=IricCey_QeU) | Seçeneklerden sadece birini seçtirme |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -327,3 +328,48 @@ switch (ope)
 
 - Ondalık ayırıcı Windows bölge ayarına bağlıdır. İngilizce (ABD) ayarında `2.5` yazılmalıdır; `2,5` yazılırsa virgül yok sayılır ve değer `25` olur. Türkçe ayarda ise ondalık için virgül kullanılır.
 - İşlem kutusu boş bırakılırsa uyarı çıkmaz, sonuç değişmeden kalır.
+
+### 13. RadioButton kontrolü ([video](https://www.youtube.com/watch?v=IricCey_QeU))
+
+Kullanıcıya birkaç seçenekten **sadece birini** seçtirmek için kullanılır. Videoda isim ön eki `radio`: `radioVisa`, `radioCash`.
+
+Aynı kapsayıcının (container) içindeki radio button'lar birbirine otomatik bağlıdır: biri seçilince diğerinin seçimi kalkar. Buradaki kapsayıcı formun kendisidir.
+
+| Özellik | Görevi |
+|---|---|
+| `Text` | Seçeneğin yazısı |
+| `Checked` | Seçiliyse `true`, değilse `false` |
+
+**Tek event, birden fazla kontrol:** Varsayılan event `CheckedChanged`'dir. Üç butona ayrı ayrı event yazmak yerine aynısı bağlanır:
+
+1. Tasarımda Ctrl'ye basılı tutarak bütün radio button'ları seç.
+2. Properties'te şimşek simgesine geç.
+3. `CheckedChanged` yanına metot adını yazıp Enter'a bas.
+
+Metotta hangisinin seçili olduğuna `Checked` ile bakılır:
+
+```csharp
+private void RadioButtonSelection_CheckedChanged(object sender, EventArgs e)
+{
+    if (radioVisa.Checked)
+    {
+        lblSelection.Text = radioVisa.Text;
+    }
+    else if (radioCash.Checked)
+    {
+        lblSelection.Text = radioCash.Text;
+    }
+    else if (radioPayPal.Checked)
+    {
+        lblSelection.Text = radioPayPal.Text;
+    }
+}
+```
+
+`CheckedChanged` hem seçilince hem seçim kalkınca çalışır. Bu yüzden bir seçimden diğerine geçerken iki kez tetiklenir: biri kapanan, biri açılan buton için.
+
+**Başlangıçta seçili olan:** Constructor içinde `InitializeComponent()` satırından sonra ayarlanır:
+
+```csharp
+radioPayPal.Checked = true;
+```
