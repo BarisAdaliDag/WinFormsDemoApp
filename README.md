@@ -18,6 +18,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [12-SimpleCalculator](12-SimpleCalculator) | [12. Simple Calculator](https://www.youtube.com/watch?v=9qLF_iv780M) | Dört işlem yapan hesap makinesi |
 | [13-RadioButton](13-RadioButton) | [13. Radio Button Control](https://www.youtube.com/watch?v=IricCey_QeU) | Seçeneklerden sadece birini seçtirme |
 | [14-Checkbox](14-Checkbox) | [14. Checkbox Control](https://www.youtube.com/watch?v=XGpk10x0WfE) | Birden fazla seçenek işaretletme, sipariş özeti |
+| [15-ComboBox](15-ComboBox) | [15. ComboBox Control](https://www.youtube.com/watch?v=Usuw1xrZ2jw) | Açılır listeden seçim yaptırma |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -419,3 +420,49 @@ lblPizzaSelection.Text = toppings != ""
 - `btnOrder_Click`: Sipariş verilince özeti mesaj kutusunda gösterir.
 
 Listenin sonunda fazladan bir virgül kalır (`Cheese, Mushrooms, `). Temizlemek için `toppings.TrimEnd(',', ' ')` kullanılabilir.
+
+### 15. ComboBox kontrolü ([video](https://www.youtube.com/watch?v=Usuw1xrZ2jw))
+
+Açılır listeden tek bir seçenek seçtirmek için kullanılır. Videoda isim ön eki `combo`: `comboVehicle`.
+
+| Özellik | Görevi |
+|---|---|
+| `DropDownStyle` | `DropDown`: kullanıcı kutuya yazı da yazabilir. `DropDownList`: sadece listeden seçebilir |
+| `Items` | Listedeki seçenekler |
+| `SelectedItem` | Seçili öğe. Seçim yoksa `null` |
+| `SelectedIndex` | Seçili öğenin sırası. İlk öğe `0`, seçim yoksa `-1` |
+
+**Seçenek ekleme:** Properties'teki `Items` penceresinden de eklenebilir, ama koddan eklemek daha esnektir.
+
+```csharp
+comboVehicle.Items.Add("Car");          // tek öğe
+comboVehicle.Items.AddRange(vehicle);   // dizideki bütün öğeler
+```
+
+`AddRange` ile yeni bir araç türü eklemek için sadece dizi değiştirilir:
+
+```csharp
+string[] vehicle = { "Car", "Mc", "Bus", "Bike", "Tram" };
+```
+
+**Başlangıçta seçili olan:** Öğeler eklendikten **sonra** yazılmalıdır. Liste boşken `0` seçmeye çalışmak hata verir.
+
+```csharp
+comboVehicle.SelectedIndex = 0;
+```
+
+**Seçileni okuma:** Önce seçim yapılmış mı diye bakılır, sonra değer yazıya çevrilir:
+
+```csharp
+if (comboVehicle.SelectedItem != null && regNumberOk)
+{
+    string type = comboVehicle.SelectedItem.ToString();
+    lblParkingStatus.Text = regNumber + " (type) " + type;
+}
+```
+
+`ToString()` gerekir, çünkü ComboBox öğeleri `object` tipinde saklar.
+
+**CS8600 uyarısı:** Derleyici bu satırda `ToString()` sonucunun `null` olabileceğini hatırlatır. Videoda da vardır ve program çalışır. Gidermek için `string? type` yazılabilir.
+
+Plaka boş bırakılırsa uyarı çıkmaz, label değişmeden kalır.
