@@ -21,6 +21,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [15-ComboBox](15-ComboBox) | [15. ComboBox Control](https://www.youtube.com/watch?v=Usuw1xrZ2jw) | Açılır listeden seçim yaptırma |
 | [16-GroupBox](16-GroupBox) | [16. GroupBox Control](https://www.youtube.com/watch?v=GYsKI2in9dI) | Kontrolleri gruplama, grubu topluca açıp kapatma |
 | [17-Panel](17-Panel) | [17. Panel Control](https://www.youtube.com/watch?v=rViMTC_vbnU) | Kontrolleri başlıksız bir alanda gruplama |
+| [18-TabControl](18-TabControl) | [18. TabControl](https://www.youtube.com/watch?v=9VJVWQr_Zp0) | Tek formda sekmeler, koddan sekme değiştirme |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -523,3 +524,37 @@ panelPark.Enabled = true;    // ödeme yapılınca açılır
 ```
 
 **Hangisi ne zaman?** Gruba başlık gerekiyorsa GroupBox, sadece kontrolleri bir arada tutmak gerekiyorsa Panel.
+
+### 18. TabControl ([video](https://www.youtube.com/watch?v=9VJVWQr_Zp0))
+
+TabControl, tek bir formda birden fazla **sekme (sayfa)** oluşturan kapsayıcıdır. Forma eklenince iki sayfayla gelir. Yani üç ayrı parça vardır, her birinin kendi özellikleri olur:
+
+| Parça | Örnekteki adı | Görevi |
+|---|---|---|
+| TabControl | `tabControlParkingSystem` | Sekmelerin tamamı |
+| TabPage | `tabPagePay` | Ödeme sayfası |
+| TabPage | `tabPagePark` | Park sayfası |
+
+- Sekmenin üstündeki yazı, sayfanın `Text` özelliğidir.
+- Yeni sayfa eklemek için TabControl seçiliyken Properties penceresinin altındaki **Add Tab**, silmek için **Remove Tab** kullanılır.
+- Kontroller, o an açık olan sayfanın içine sürüklenir.
+
+**Koddan sekme değiştirme:** `SelectedTab` özelliğine açılacak sayfa atanır.
+
+```csharp
+// Constructor: program ödeme sayfasıyla açılsın
+tabControlParkingSystem.SelectedTab = tabPagePay;
+
+// Ödeme yapılınca park sayfasına geç
+private void btnPay_Click(object sender, EventArgs e)
+{
+    panelPark.Enabled = true;
+    tabControlParkingSystem.SelectedTab = tabPagePark;
+}
+```
+
+İlk sayfa zaten varsayılan olarak açılır. Constructor'daki satır, hangi sayfanın açılacağını açıkça göstermek içindir.
+
+Kullanıcı ödeme yapmadan da Park sekmesine tıklayabilir. Orada işlem yapamamasını sağlayan, 17. dersteki `panelPark.Enabled = false` satırıdır.
+
+Toolbox'ın **Containers** bölümünde SplitContainer, FlowLayoutPanel ve TableLayoutPanel de vardır.
