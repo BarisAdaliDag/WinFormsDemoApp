@@ -29,6 +29,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [23-MenuStrip](23-MenuStrip) | [23. MenuStrip](https://www.youtube.com/watch?v=c0AKsOGC3Z8) | Menü ve alt menü oluşturma |
 | [24-MessageBox](24-MessageBox) | [24. MessageBox.Show()](https://www.youtube.com/watch?v=IBr2g_YxRm4) | Mesaj penceresi: başlık, buton ve ikon seçme |
 | [25-MessageBoxResponse](25-MessageBoxResponse) | [25. MessageBox with User Response](https://www.youtube.com/watch?v=vmSxnYrUNL8) | Kullanıcının hangi butona bastığını okuma |
+| [26-GroceryListApp](26-GroceryListApp) | [26. Build a Grocery List App](https://www.youtube.com/watch?v=pEF1-SMC_nM) | Alışveriş listesi uygulaması, onay pencereleri |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -787,3 +788,41 @@ if (DialogResult.Yes == userSelection)
 - `DialogResult` bir **enum**'dur, yani önceden belirlenmiş seçenekler listesi: `Yes`, `No`, `Cancel`, `OK` gibi.
 - Pencere kapanana kadar program o satırda bekler. Sonraki satırlar cevap geldikten sonra çalışır.
 - Pencere sağ üstteki X ile kapatılırsa cevap `Cancel` olur.
+
+### 26. Alışveriş listesi uygulaması ([video](https://www.youtube.com/watch?v=pEF1-SMC_nM))
+
+Kursun büyük uygulaması. Önceki derslerden MenuStrip, GroupBox, ComboBox, ListBox, `DataSource` ve MessageBox bir arada kullanılır.
+
+| Parça | Ne yapar |
+|---|---|
+| File > Exit | Onay sorar, **Yes** denirse programı kapatır |
+| Add | Ürün, miktar ve birimi tek satır olarak listeye ekler |
+| Remove | Onay sorar, **Yes** denirse seçili ürünü siler |
+| Alttaki kırmızı yazı | Seçim yapmadan Remove'a basılınca görünür |
+
+**Sayı kontrolü:** Miktar `double.TryParse` ile çevrilir. Yazılan şey sayı değilse program hata vermez, sadece `false` döner ve ürün eklenmez.
+
+```csharp
+double amount = 0;
+bool amountOk = double.TryParse(tbxAmount.Text, out amount);
+```
+
+**Silmeden önce onay:** Varsayılan buton `Button2`, yani **No**. Yanlışlıkla Enter'a basılırsa bir şey silinmez.
+
+```csharp
+if (deleteConfirmation == DialogResult.Yes)
+{
+    shoppingList.RemoveAt(index);
+    UpdateGUI();
+}
+```
+
+**Hata yazısı (`lblError`):** Formun altına `Dock = Bottom` ile yapışır ve başta gizlidir (`Visible = false`). Listeden bir satır seçilince `SelectedIndexChanged` eventi yazıyı tekrar gizler.
+
+**Satır metni:** `$"{item}\t\t {amount} {unit}"` içindeki `\t` sekme boşluğudur. ListBox yazı tipi Courier New'dir, bu yazı tipinde tüm harfler aynı genişliktedir.
+
+**Videodan farklar:**
+
+- Videoda silme onayında çıkış mesajının metni kalmış. Burada "Do you really want to remove the item?" yazar.
+- "shoping" ve "gallan" yazımları düzeltildi.
+- Birim kutusu `DropDownList` yapıldı. Böylece listede olmayan bir birim yazılıp program hataya düşürülemez. CS8600 ve CS8602 uyarıları bu yüzden burada zararsızdır.
