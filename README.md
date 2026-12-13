@@ -10,6 +10,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 |---|---|---|
 | [WinFormsDemo](WinFormsDemo) | [5. Button Control](https://www.youtube.com/watch?v=r6cRRNkDbKc) | Buton ekleme, isimlendirme, `Text` ve `Enabled` |
 | [06-CreateEvents](06-CreateEvents) | [6. Create Events](https://www.youtube.com/watch?v=l-WAafU2Q5w) | Butona `Click` event'i bağlama |
+| [07-DeleteEvents](07-DeleteEvents) | [7. Delete Events](https://www.youtube.com/watch?v=1SiYBMOYxbw) | Event silme ve event adını düzeltme |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -111,3 +112,33 @@ private void btnPlay_Click(object sender, EventArgs e)
 - `e`: Event hakkında ek bilgi.
 - Önce butonun adını değiştir, sonra event ekle. Metot adı butonun adından üretilir.
 - Event metodunu sadece `Form1.cs` içinden silmek hata verir, çünkü Designer dosyası hâlâ o metoda bağlıdır.
+
+### 7. Event silme ([video](https://www.youtube.com/watch?v=1SiYBMOYxbw))
+
+Bir event iki yerde durur: metot `Form1.cs` içinde, bağlantısı (event handler) `Form1.Designer.cs` içinde. Bu yüzden iki adımda silinir:
+
+1. `Form1.cs` içinden event metodunu sil.
+2. `Form1.Designer.cs` içinden ona bağlı satırı sil:
+
+```csharp
+btnHello.Click += btnHello_Click;
+```
+
+İkinci adım unutulursa proje derlenmez ve tasarım ekranı açılmaz:
+
+```text
+CS0103: The name 'btnHello_Click' does not exist in the current context
+```
+
+Hata ekranındaki linke tıklamak doğrudan silinecek satıra götürür. Tasarım ekranı geri gelmezse kapatıp `Form1.cs` dosyasına çift tıkla.
+
+**Event adını düzeltme:** Butonun adını sonradan değiştirmek event metodunun adını değiştirmez. Örneğin `button2` için oluşan `button2_Click`, buton `BtnOpen` yapılsa da aynı kalır. İki çözüm var:
+
+- Event'i silip yeniden oluşturmak.
+- Metodun adını `Form1.cs` içinde, bağlantısını da `Form1.Designer.cs` içinde aynı isimle değiştirmek:
+
+```csharp
+BtnOpen.Click += btnOpen_Click;
+```
+
+`MessageBox.Show("Hello");` ekrana küçük bir mesaj penceresi açar.
