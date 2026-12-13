@@ -20,5 +20,6 @@
   <Project Path="24-MessageBox/24-MessageBox.csproj" />
   <Project Path="25-MessageBoxResponse/25-MessageBoxResponse.csproj" />
   <Project Path="26-GroceryListApp/26-GroceryListApp.csproj" />
+  <Project Path="27-MultipleForms/27-MultipleForms.csproj" />
   <Project Path="WinFormsDemo/WinFormsDemo.csproj" />
 </Solution>

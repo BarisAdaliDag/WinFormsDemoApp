@@ -30,6 +30,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [24-MessageBox](24-MessageBox) | [24. MessageBox.Show()](https://www.youtube.com/watch?v=IBr2g_YxRm4) | Mesaj penceresi: başlık, buton ve ikon seçme |
 | [25-MessageBoxResponse](25-MessageBoxResponse) | [25. MessageBox with User Response](https://www.youtube.com/watch?v=vmSxnYrUNL8) | Kullanıcının hangi butona bastığını okuma |
 | [26-GroceryListApp](26-GroceryListApp) | [26. Build a Grocery List App](https://www.youtube.com/watch?v=pEF1-SMC_nM) | Alışveriş listesi uygulaması, onay pencereleri |
+| [27-MultipleForms](27-MultipleForms) | [27. Multiple Forms](https://www.youtube.com/watch?v=rf7X05ufPPA) | Birden fazla form, Show ve ShowDialog farkı |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -826,3 +827,33 @@ if (deleteConfirmation == DialogResult.Yes)
 - Videoda silme onayında çıkış mesajının metni kalmış. Burada "Do you really want to remove the item?" yazar.
 - "shoping" ve "gallan" yazımları düzeltildi.
 - Birim kutusu `DropDownList` yapıldı. Böylece listede olmayan bir birim yazılıp program hataya düşürülemez. CS8600 ve CS8602 uyarıları bu yüzden burada zararsızdır.
+
+### 27. Birden fazla form ([video](https://www.youtube.com/watch?v=rf7X05ufPPA))
+
+Bir uygulamada birden fazla form olabilir: ayarlar, hakkında, kullanıcı sözleşmesi gibi. Formlar artınca anlamlı isim vermek gerekir. Videoda isim ön eki `frm`: `frmMain` (ana form), `frmAboutUs` (hakkında formu).
+
+**Yeni form ekleme:** Projeye sağ tık > **Add** > **Form (Windows Forms)**.
+
+**İkinci formu açma** iki adımdır: önce formdan bir nesne oluşturulur, sonra gösterilir.
+
+```csharp
+frmAboutUs fAbout = new frmAboutUs();
+fAbout.ShowDialog();
+```
+
+| Metot | Ana form kullanılabilir mi? | Sonraki satır ne zaman çalışır? |
+|---|---|---|
+| `Show()` | Evet, ikisi birlikte kullanılır | Hemen |
+| `ShowDialog()` | Hayır, önce açılan form kapatılmalı | Açılan form kapanınca |
+
+MessageBox da `ShowDialog()` gibi davranır: kapatmadan arkadaki forma dönülemez.
+
+**Hangi form önce açılır?** `Program.cs` belirler. Başka bir formla başlamak için parantez içi değiştirilir:
+
+```csharp
+Application.Run(new frmMain());
+```
+
+Bu form kapanınca program da kapanır.
+
+Formlar arasında veri taşıma bu kursta anlatılmaz. Eğitmen, kanalındaki ayrı videoları önerir.
