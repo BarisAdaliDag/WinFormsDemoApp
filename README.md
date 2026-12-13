@@ -22,6 +22,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [16-GroupBox](16-GroupBox) | [16. GroupBox Control](https://www.youtube.com/watch?v=GYsKI2in9dI) | Kontrolleri gruplama, grubu topluca açıp kapatma |
 | [17-Panel](17-Panel) | [17. Panel Control](https://www.youtube.com/watch?v=rViMTC_vbnU) | Kontrolleri başlıksız bir alanda gruplama |
 | [18-TabControl](18-TabControl) | [18. TabControl](https://www.youtube.com/watch?v=9VJVWQr_Zp0) | Tek formda sekmeler, koddan sekme değiştirme |
+| [19-ListBox](19-ListBox) | [19. ListBox Control](https://www.youtube.com/watch?v=xDRn-qwCDpw) | Listeye isim ekleme, seçme, silme, temizleme |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -558,3 +559,38 @@ private void btnPay_Click(object sender, EventArgs e)
 Kullanıcı ödeme yapmadan da Park sekmesine tıklayabilir. Orada işlem yapamamasını sağlayan, 17. dersteki `panelPark.Enabled = false` satırıdır.
 
 Toolbox'ın **Containers** bölümünde SplitContainer, FlowLayoutPanel ve TableLayoutPanel de vardır.
+
+### 19. ListBox kontrolü ([video](https://www.youtube.com/watch?v=xDRn-qwCDpw))
+
+ListBox, bilgileri alt alta bir liste olarak gösterir. Her öğe bir satırdır ve kullanıcı tıklayarak seçim yapabilir. Videoda isim ön eki `lbx`: `lbxName`.
+
+| Kod | Ne yapar |
+|---|---|
+| `lbxName.Items.Add(name)` | Listenin sonuna ekler |
+| `lbxName.Items.RemoveAt(index)` | Verilen sıradaki öğeyi siler |
+| `lbxName.Items.Clear()` | Listeyi tamamen boşaltır |
+| `lbxName.SelectedIndex` | Seçili satırın sıra numarası |
+| `lbxName.SelectedItem` | Seçili öğenin kendisi (`object`) |
+
+`SelectionMode` özelliği kaç satır seçilebileceğini belirler. Varsayılan `One`, yani tek seçimdir.
+
+**Sıra numarası 0'dan başlar**, dizilerdeki gibi. Hiçbir şey seçili değilse `SelectedIndex` **-1** olur. Bu yüzden seçimi kullanmadan önce hep kontrol edilir:
+
+```csharp
+int index = lbxName.SelectedIndex;
+
+if (index != -1)
+{
+    lbxName.Items.RemoveAt(index);
+}
+```
+
+Bu kontrol olmazsa, seçim yapmadan Delete'e basınca program hata verir.
+
+**`SelectedIndexChanged` eventi:** Seçim her değiştiğinde çalışır. Bu sayede Show Selection butonuna basmadan da seçim ekranda görünür. ListBox'ın varsayılan eventidir, tasarım ekranında listeye çift tıklayınca oluşur.
+
+**Dikkat:** Bir isim silinince sağdaki yazı eski seçimi göstermeye devam eder. Silme sonrası seçim -1 olur, kod da yazıyı sadece seçim varken değiştirir. Videodaki program da böyle çalışır.
+
+**CS8602 uyarısı:** `SelectedItem` boş (`null`) olabilir diye çıkar. `index != -1` kontrolü bunu zaten engellediği için zararsızdır.
+
+Bu derste isimler yalnızca ekrandaki listede durur. Sonraki derste veriler ayrı bir koleksiyonda tutulup `DataSource` ile listeye bağlanır.

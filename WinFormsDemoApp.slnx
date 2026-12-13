@@ -12,5 +12,6 @@
   <Project Path="16-GroupBox/16-GroupBox.csproj" />
   <Project Path="17-Panel/17-Panel.csproj" />
   <Project Path="18-TabControl/18-TabControl.csproj" />
+  <Project Path="19-ListBox/19-ListBox.csproj" />
   <Project Path="WinFormsDemo/WinFormsDemo.csproj" />
 </Solution>
