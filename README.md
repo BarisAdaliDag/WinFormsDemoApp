@@ -24,6 +24,7 @@ C# ile Windows Forms (WinForms) öğrenirken yazdığım örnekler ve ders notla
 | [18-TabControl](18-TabControl) | [18. TabControl](https://www.youtube.com/watch?v=9VJVWQr_Zp0) | Tek formda sekmeler, koddan sekme değiştirme |
 | [19-ListBox](19-ListBox) | [19. ListBox Control](https://www.youtube.com/watch?v=xDRn-qwCDpw) | Listeye isim ekleme, seçme, silme, temizleme |
 | [20-ListBoxDataSource](20-ListBoxDataSource) | [20. ListBox with DataSource](https://www.youtube.com/watch?v=7vS4UGcO9OA) | Listeyi bir koleksiyona bağlama |
+| [21-NameListApp](21-NameListApp) | [21. Name List App with ListBox](https://www.youtube.com/watch?v=cuMNG2pIT0Y) | İsim listesi uygulaması, cinsiyete göre filtreleme |
 
 İlk dört video giriş konuları olduğu için ayrı projeleri yok, notları aşağıda.
 
@@ -630,3 +631,39 @@ void RefreshGUI()
 **Dikkat:** `DataSource` bağlıyken `lbxName.Items.Add(...)` kullanılamaz, program hata verir. Veri hep listeye eklenmelidir.
 
 Show Selection butonu sonucu bu kez `MessageBox.Show(...)` ile küçük bir pencerede gösterir. Videodaki "You selecte" ve `RefereshGUI` yazım hataları burada düzeltildi.
+
+### 21. İsim listesi uygulaması ([video](https://www.youtube.com/watch?v=cuMNG2pIT0Y))
+
+Öğrenilenleri birleştiren bir uygulama: TextBox, ComboBox, ListBox, RadioButton ve `List`. Kişiler `"isim:cinsiyet"` biçiminde tek bir metin olarak tutulur:
+
+```csharp
+List<string> nameList = new List<string>()
+{ "Salar:male", "Sarah:female", "Peter:male" };
+```
+
+**`Split` ile metni bölme:** Filtreleme için metnin cinsiyet kısmı ayrılır.
+
+```csharp
+string[] splitName = "Salar:male".Split(':');
+// splitName[0] -> "Salar"
+// splitName[1] -> "male"
+```
+
+**Filtreleme nasıl çalışır?**
+
+1. Boş bir geçici liste oluşturulur (`tempName`).
+2. Ana listenin tüm elemanları sırayla gezilir.
+3. Cinsiyeti uyanlar geçici listeye eklenir.
+4. ListBox'a geçici liste bağlanır.
+
+Ana liste hiç değişmez. Bu yüzden **All** seçilince herkes geri gelir.
+
+**Tek event, üç buton:** Üç RadioButton da aynı `RadioGender_CheckedChange` metoduna bağlıdır. Metot, hangisinin seçili olduğuna `if / else if` ile bakar.
+
+**ComboBox `DropDownStyle = DropDownList`:** Kullanıcı kendi yazısını giremez, sadece listeden seçer.
+
+**Dikkat edilecekler:**
+
+- Bir filtre açıkken yeni isim eklenince liste filtresiz görünür, çünkü `UpdateGUI` her zaman ana listeyi bağlar.
+- İsmin içinde `:` varsa cinsiyet yanlış yerden okunur ve o kişi filtrelerde çıkmaz.
+- CS8600 ve CS8602 uyarıları `SelectedItem` boş olabilir diye çıkar. Açılışta ilk cinsiyet seçildiği için burada zararsızdır.
